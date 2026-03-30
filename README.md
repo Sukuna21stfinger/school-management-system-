@@ -29,6 +29,10 @@ This is a standalone version of the School Management System that runs entirely 
 ## Login Credentials
 - **Email:** admin@example.com
 - **Password:** password123
+- **Dummy Tester Email:** tester@sms.local
+- **Dummy Tester Password:** test1234
+
+You can also find these credentials in `dummy_test_credentials.txt`.
 
 ## Data Persistence
 All data is stored in your browser's local storage. This means:

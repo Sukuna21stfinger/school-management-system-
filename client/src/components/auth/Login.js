@@ -30,6 +30,13 @@ const Login = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
+  const fillDemoCredentials = () => {
+    setFormData({
+      email: 'tester@sms.local',
+      password: 'test1234'
+    });
+  };
+
   const onSubmit = async e => {
     e.preventDefault();
     const result = await login(email, password);
@@ -41,6 +48,9 @@ const Login = () => {
   return (
     <div className="form-container">
       <h1 className="text-primary mb-4">Login</h1>
+      <div className="form-helper">
+        Demo account available: <strong>tester@sms.local</strong> / <strong>test1234</strong>
+      </div>
       {alert && (
         <div className={`alert alert-${alert.type}`} role="alert">
           {alert.message}
@@ -56,6 +66,7 @@ const Login = () => {
             name="email"
             value={email}
             onChange={onChange}
+            autoComplete="username"
             required
           />
         </div>
@@ -68,10 +79,14 @@ const Login = () => {
             name="password"
             value={password}
             onChange={onChange}
+            autoComplete="current-password"
             required
             minLength="6"
           />
         </div>
+        <button type="button" className="btn btn-secondary btn-block mb-3" onClick={fillDemoCredentials}>
+          Use Demo Credentials
+        </button>
         <button type="submit" className="btn btn-primary btn-block mb-3">
           Login
         </button>

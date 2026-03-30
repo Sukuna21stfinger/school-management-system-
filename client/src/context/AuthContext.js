@@ -51,16 +51,26 @@ export const AuthProvider = ({ children }) => {
   // Register user
   const register = async (formData) => {
     try {
+      const normalizedEmail = formData.email.trim().toLowerCase();
+      const existingUsers = LocalStorageService.getAll('users');
+      const emailExists = existingUsers.some(
+        (existingUser) => String(existingUser.email).toLowerCase() === normalizedEmail
+      );
+
+      if (emailExists) {
+        return { success: false, message: 'An account with this email already exists' };
+      }
+
       // In a real app, we would validate and hash the password
       LocalStorageService.create('users', {
-        name: formData.name,
-        email: formData.email,
+        name: formData.name.trim(),
+        email: normalizedEmail,
         password: formData.password,
         role: 'user'
       });
       
       // Login the user after registration
-      const result = LocalStorageService.login(formData.email, formData.password);
+      const result = LocalStorageService.login(normalizedEmail, formData.password);
       if (result.success) {
         setToken(result.token);
         setUser(result.data);

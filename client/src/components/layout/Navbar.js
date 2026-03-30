@@ -1,19 +1,26 @@
-import React, { useContext } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useContext, useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { AuthContext } from '../../context/AuthContext';
 import './Navbar.css';
 
 const Navbar = () => {
   const { isAuthenticated, user, logout } = useContext(AuthContext);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const location = useLocation();
+
+  useEffect(() => {
+    setIsMenuOpen(false);
+  }, [location.pathname]);
 
   const handleLogout = () => {
     logout();
+    setIsMenuOpen(false);
   };
 
   const authLinks = (
     <ul className="navbar-nav ml-auto">
       {user && (
-        <li className="nav-item">
+        <li className="nav-item nav-welcome">
           <span className="nav-link">Welcome, {user.name}</span>
         </li>
       )}
@@ -23,9 +30,9 @@ const Navbar = () => {
         </Link>
       </li>
       <li className="nav-item">
-        <a onClick={handleLogout} href="#!" className="nav-link">
+        <button type="button" onClick={handleLogout} className="nav-link nav-link-button">
           Logout
-        </a>
+        </button>
       </li>
     </ul>
   );
@@ -47,25 +54,30 @@ const Navbar = () => {
 
   return (
     <nav className="navbar navbar-expand-lg navbar-dark bg-primary">
-      <div className="container">
+      <div className="container navbar-shell">
         <Link className="navbar-brand" to="/">
           School Management System
         </Link>
+
         <button
           className="navbar-toggler"
           type="button"
-          data-toggle="collapse"
-          data-target="#navbarMain"
+          aria-label="Toggle navigation"
+          aria-expanded={isMenuOpen}
+          aria-controls="navbarMain"
+          onClick={() => setIsMenuOpen((current) => !current)}
         >
           <span className="navbar-toggler-icon"></span>
         </button>
-        <div className="collapse navbar-collapse" id="navbarMain">
+
+        <div className={`navbar-collapse collapse ${isMenuOpen ? 'show' : ''}`} id="navbarMain">
           <ul className="navbar-nav mr-auto">
             <li className="nav-item">
               <Link className="nav-link" to="/">
                 Home
               </Link>
             </li>
+
             {isAuthenticated && (
               <>
                 <li className="nav-item">
@@ -101,6 +113,7 @@ const Navbar = () => {
               </>
             )}
           </ul>
+
           {isAuthenticated ? authLinks : guestLinks}
         </div>
       </div>

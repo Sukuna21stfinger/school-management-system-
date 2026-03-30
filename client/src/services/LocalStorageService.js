@@ -75,13 +75,36 @@ class LocalStorageService {
       localStorage.setItem('attendance', JSON.stringify(attendance));
     }
 
-    // Set default user credentials
-    if (!localStorage.getItem('users')) {
-      const users = [
-        { id: 1, name: 'Admin User', email: 'admin@example.com', password: 'password123', role: 'admin' }
-      ];
-      localStorage.setItem('users', JSON.stringify(users));
+    // Set default user credentials and always ensure required test accounts exist
+    const requiredUsers = [
+      { name: 'Admin User', email: 'admin@example.com', password: 'password123', role: 'admin' },
+      { name: 'QA Tester', email: 'tester@sms.local', password: 'test1234', role: 'tester' }
+    ];
+
+    let users = [];
+    const usersRaw = localStorage.getItem('users');
+
+    if (usersRaw) {
+      try {
+        users = JSON.parse(usersRaw) || [];
+      } catch (error) {
+        users = [];
+      }
     }
+
+    let nextId = users.length > 0 ? Math.max(...users.map((user) => Number(user.id) || 0)) + 1 : 1;
+
+    requiredUsers.forEach((requiredUser) => {
+      const exists = users.some(
+        (user) => String(user.email).toLowerCase() === requiredUser.email.toLowerCase()
+      );
+
+      if (!exists) {
+        users.push({ id: nextId++, ...requiredUser });
+      }
+    });
+
+    localStorage.setItem('users', JSON.stringify(users));
   }
 
   // Generic CRUD operations
@@ -125,7 +148,10 @@ class LocalStorageService {
   // Authentication methods
   static login(email, password) {
     const users = this.getAll('users');
-    const user = users.find(u => u.email === email && u.password === password);
+    const normalizedEmail = String(email).trim().toLowerCase();
+    const user = users.find(
+      (u) => String(u.email).toLowerCase() === normalizedEmail && u.password === password
+    );
     if (user) {
       // Create a fake token
       const token = btoa(JSON.stringify({ userId: user.id, email: user.email }));

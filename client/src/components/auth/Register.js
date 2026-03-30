@@ -70,6 +70,7 @@ const Register = () => {
             name="name"
             value={name}
             onChange={onChange}
+            autoComplete="name"
             required
           />
         </div>
@@ -82,6 +83,7 @@ const Register = () => {
             name="email"
             value={email}
             onChange={onChange}
+            autoComplete="email"
             required
           />
         </div>
@@ -94,6 +96,7 @@ const Register = () => {
             name="password"
             value={password}
             onChange={onChange}
+            autoComplete="new-password"
             required
             minLength="6"
           />
@@ -107,6 +110,7 @@ const Register = () => {
             name="password2"
             value={password2}
             onChange={onChange}
+            autoComplete="new-password"
             required
             minLength="6"
           />

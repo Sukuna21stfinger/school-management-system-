@@ -3,104 +3,94 @@ import { Link } from 'react-router-dom';
 import { AuthContext } from '../../context/AuthContext';
 import './Home.css';
 
+const features = [
+  {
+    title: 'Student Management',
+    description: 'Register students, update profiles, and quickly track academic progress by grade.',
+    tone: 'teal'
+  },
+  {
+    title: 'Teacher Management',
+    description: 'Maintain teacher details, assign courses, and manage schedules from one workspace.',
+    tone: 'amber'
+  },
+  {
+    title: 'Course Management',
+    description: 'Create courses, monitor capacity, and keep your class catalog organized.',
+    tone: 'sky'
+  },
+  {
+    title: 'Grade Management',
+    description: 'Record marks, compare performance trends, and summarize outcomes quickly.',
+    tone: 'rose'
+  },
+  {
+    title: 'Attendance Tracking',
+    description: 'Capture daily attendance and identify late or absent patterns in seconds.',
+    tone: 'violet'
+  },
+  {
+    title: 'Enrollment Management',
+    description: 'Track student enrollments, status changes, and course transfers with confidence.',
+    tone: 'emerald'
+  }
+];
+
 const Home = () => {
   const { isAuthenticated } = useContext(AuthContext);
 
   return (
     <div className="home-container">
-      <div className="jumbotron bg-light p-5 rounded">
-        <h1 className="display-4">School Management System</h1>
-        <p className="lead">
-          A comprehensive platform for managing students, teachers, courses, grades, and attendance
-        </p>
-        <hr className="my-4" />
-        {!isAuthenticated ? (
-          <div>
-            <p>
-              Access the dashboard by logging in or register for a new account
-            </p>
-            <Link to="/login" className="btn btn-primary btn-lg mr-3">
-              Login
-            </Link>
-            <Link to="/register" className="btn btn-secondary btn-lg">
-              Register
-            </Link>
-          </div>
-        ) : (
-          <div>
-            <p>Welcome back! Access your dashboard to manage school resources</p>
-            <Link to="/dashboard" className="btn btn-primary btn-lg">
-              Go to Dashboard
-            </Link>
-          </div>
-        )}
-      </div>
+      <section className="home-hero">
+        <div className="home-hero-content">
+          <p className="hero-kicker">Local-First School Operations</p>
+          <h1>School Management System</h1>
+          <p className="lead">
+            A refreshed, clean interface for managing students, teachers, courses, grades, and attendance.
+            Everything runs on your machine using local storage.
+          </p>
 
-      <div className="row mt-5">
-        <div className="col-md-4 mb-4">
-          <div className="card h-100">
-            <div className="card-body">
-              <h5 className="card-title">Student Management</h5>
-              <p className="card-text">
-                Register new students, update student information, and track academic progress.
-              </p>
-            </div>
+          <div className="hero-actions">
+            {!isAuthenticated ? (
+              <>
+                <Link to="/login" className="btn btn-primary btn-lg mr-3">
+                  Login
+                </Link>
+                <Link to="/register" className="btn btn-secondary btn-lg">
+                  Register
+                </Link>
+              </>
+            ) : (
+              <Link to="/dashboard" className="btn btn-primary btn-lg">
+                Go to Dashboard
+              </Link>
+            )}
           </div>
-        </div>
-        <div className="col-md-4 mb-4">
-          <div className="card h-100">
-            <div className="card-body">
-              <h5 className="card-title">Teacher Management</h5>
-              <p className="card-text">
-                Manage teacher profiles, assign courses, and monitor teaching schedules.
-              </p>
-            </div>
-          </div>
-        </div>
-        <div className="col-md-4 mb-4">
-          <div className="card h-100">
-            <div className="card-body">
-              <h5 className="card-title">Course Management</h5>
-              <p className="card-text">
-                Create and update courses, manage enrollments, and track course progress.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
 
-      <div className="row mt-3">
-        <div className="col-md-4 mb-4">
-          <div className="card h-100">
-            <div className="card-body">
-              <h5 className="card-title">Grade Management</h5>
-              <p className="card-text">
-                Record and track student grades, generate reports, and analyze academic performance.
-              </p>
-            </div>
-          </div>
+          {!isAuthenticated && (
+            <p className="hero-note">Tip: You can use the new dummy test account listed in <strong>dummy_test_credentials.txt</strong>.</p>
+          )}
         </div>
-        <div className="col-md-4 mb-4">
-          <div className="card h-100">
-            <div className="card-body">
-              <h5 className="card-title">Attendance Tracking</h5>
-              <p className="card-text">
-                Record and monitor student attendance, generate attendance reports, and identify patterns.
-              </p>
-            </div>
-          </div>
+
+        <div className="home-hero-panel">
+          <h3>Why this version is easy to test</h3>
+          <ul className="list-unstyled">
+            <li>No external database or server setup required</li>
+            <li>Seeded demo data for students, teachers, and courses</li>
+            <li>Optimized mobile navigation and improved text contrast</li>
+          </ul>
         </div>
-        <div className="col-md-4 mb-4">
-          <div className="card h-100">
-            <div className="card-body">
-              <h5 className="card-title">Enrollment Management</h5>
-              <p className="card-text">
-                Manage student enrollments in courses, track enrollment status, and handle course transfers.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
+      </section>
+
+      <section className="feature-grid" aria-label="Core features">
+        {features.map((feature) => (
+          <article key={feature.title} className={`feature-card tone-${feature.tone}`}>
+            <div className="feature-tag">Feature</div>
+            <h5>{feature.title}</h5>
+            <p>{feature.description}</p>
+          </article>
+        ))}
+      </section>
     </div>
   );
 };
