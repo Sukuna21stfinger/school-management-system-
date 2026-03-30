@@ -13,15 +13,16 @@ This is a standalone version of the School Management System that runs entirely 
 ## How to Run the Application
 
 ### Simple Method (Recommended)
-1. Double-click the `start_school_management_system.bat` file
-2. The batch file will:
-   - Display login credentials
-   - Check if Node.js is installed
-   - Install dependencies if needed
-   - Start the application in your default browser
+1. Double-click `run_project.bat`
+2. If Node.js/npm are missing, it will show:
+   - `ERROR: Node not found - run install.bat first.`
+3. Double-click `install.bat`
+4. When installation is complete, it will show:
+   - `DONE! - proceed with run_project.bat next.`
+5. Run `run_project.bat` again to start the app
 
 ### Manual Method
-1. Make sure you have Node.js installed
+1. Install Node.js
 2. Open a command prompt in the `client` directory
 3. Run `npm install` to install dependencies
 4. Run `npm start` to start the application
@@ -44,14 +45,15 @@ All data is stored in your browser's local storage. This means:
 To share this application with someone else:
 1. Copy the entire folder
 2. Share it with the recipient
-3. Instruct them to run the `start_school_management_system.bat` file
+3. Instruct them to run `run_project.bat`
+4. If Node.js is missing, tell them to run `install.bat`, then `run_project.bat` again
 
 ## Requirements
-- Node.js (v12 or higher)
+- Internet connection for first-time setup (only needed by `install.bat`)
 - A modern web browser (Chrome, Firefox, Edge, etc.)
 - Windows operating system (for the batch file)
 
 ## Troubleshooting
-- If the batch file doesn't work, try running the commands manually
-- If you encounter any issues with Node.js, make sure it's properly installed and in your PATH
+- If `run_project.bat` says Node is missing, run `install.bat` first
+- If install fails due network issues, re-run `install.bat` with a stable internet connection
 - If the application doesn't load, check the console for errors
